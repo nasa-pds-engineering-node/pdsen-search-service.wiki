@@ -121,8 +121,12 @@ Because Internal and External References are inherited throughout discipline/mis
 
 The following are the defined set of common query parameters for PDS, with descriptions of how various parameter values will be combined in the database.
 
-**Custom Query Parameters**
+### Custom Query Parameters
+| XPath | Query Parameter | Description |
+| ----- | --------------- | ----------- |
+| //Identification_Area/logical_identifier<br />test | identifier | |
 
+### Dot Notation Query Parameters
 | XPath | Query Parameter | Description |
 | ----- | --------------- | ----------- |
 | `//Observation_Area/Investigation_Area/name` | `investigation_area.name` | |

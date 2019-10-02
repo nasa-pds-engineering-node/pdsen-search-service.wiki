@@ -104,8 +104,9 @@ There are some exceptions to the query syntax guidelines:
 **1. Custom Query Parameters**
 
 There are several cases where custom query parameters are preferred over the Dot Notation, but should only be avoided wherever possible in order to minimize confusion amongst developers attempting to use the API. These are also subject to approval by Search Integration Working Group (???). Some reasons for customer query parameters:
+* Support common search or PDS4 terminology (e.g. target_name, lidvid) (??? SHOULD WE ALLOW THIS ???)
 * Combination of multiple attribute values into one
-* Support common search or PDS4 terminology (e.g. target_name, lidvid)
+* Special cases where XQuery needs to be used for finding specific values (e.g. instrument/spacecraft described in Observing_System_Component class)
 * Custom search fields on non-PDS4 metadata (e.g. image tags, operations note, etc.)
 
 **2. Internal / External References**
@@ -126,25 +127,40 @@ The following are the defined set of common query parameters for PDS, with descr
 ### Custom Query Parameters
 | Query Parameter | XPath | Description |
 | --------------- | ----- | ----------- |
-| `identifier` | `//Identification_Area/logical_identifier`<br />`//Identification_Area/logical_identifier + //Identification_Area/version_id` | Searching by this parameter should match both the lid (logical_identifier) and lidvid (logical_identifier + version_id) |
-| `version_id` | `//Identification_Area/version_id` | |
-| `title` | `//Identification_Area/title` | |
+| `identifier` | `//Identification_Area/logical_identifier`<br />`//Identification_Area/Alias_List/Alias/alternate_id`<br />`//Identification_Area/logical_identifier + //Identification_Area/version_id` | Searching by this parameter should match both the lid (logical_identifier) and lidvid (logical_identifier + version_id) |
+| `title` | `//Identification_Area/title`<br />`//Identification_Area/Alias_List/Alias/alternate_title` | |
 | `information_model_version` | `//Identification_Area/information_model_version` | |
-| `product_class` | `//Identification_Area/product_class` | |
-| `alternate_id` | `//Identification_Area/Alias_List/Alias/alternate_id` | |
-| `alternate_title` | `//Identification_Area/Alias_List/Alias/alternate_title` | |
+| `product_class` | `//Identification_Area/product_class` | Remove `Product_` from the values that are returned. |
 | `creator_list` | `//Identification_Area/Citation_Information/author_list`<br />//Identification_Area/Citation_Information/editor_list| |
-| `publication_year` | `//Identification_Area/Citation_Information/publication_year` | |
 | `keyword` | `//Identification_Area/Citation_Information/keyword` | | 
 | `description` | `//Identification_Area/Citation_Information/description` | |
-| `` | `` | |
+| `start_date_time` | `//Time_Coordinates/start_date_time` | |
+| `stop_date_time` | `//Time_Coordinates/stop_date_time` | |
+| `local_mean_solar_time` | `//Time_Coordinates/local_mean_solar_time` | |
+| `local_true_solar_time` | `//Time_Coordinates/local_true_solar_time` | |
+| `solar_longitude` | `//Time_Coordinates/solar_longitude` | |
+| `purpose` | `//Primary_Result_Summary/purpose` | |
+| `processing_level` | `//Primary_Result_Summary/processing_level` | |
+| `wavelength_range` | `//Primary_Result_Summary/wavelength_range` | |
+| `domain` | `//Primary_Result_Summary/domain` | |
+| `discipline` | `//Primary_Result_Summary/Science_Facets/discipline_name<br />//Primary_Result_Summary/Science_Facets/facet1<br />//Primary_Result_Summary/Science_Facets/subfacet1<br />//Primary_Result_Summary/Science_Facets/facet2<br />//Primary_Result_Summary/Science_Facets/subfacet2` | Combine all discipline facet details |
+
 
 ### Dot Notation Query Parameters
 | Query Parameter | XPath | Description |
 | --------------- | ----- | ----------- |
+| `identification_area.version_id` | `//Identification_Area/version_id` | |
+| `citation_information.publication_year` | `//Identification_Area/Citation_Information/publication_year` | |
+| `investigation_area.name` | `//Observation_Area/Investigation_Area/name` | |
+
+### Other TBD Parameters
+
+These parameters will most likely just be return parameters
+
+| Query Parameter | XPath | Description |
+| --------------- | ----- | ----------- |
 | `alias.comment` | `//Identification_Area/Alias_List/Alias/comment` | |
 | `modification_history.modification_detail` | `//Modification_History/Modification_Detail/modification_date`<br />`//Modification_History/Modification_Detail/version_id`<br />`//Modification_History/Modification_Detail/description | Grouping each Modification Detail together. |
-| `investigation_area.name` | `//Observation_Area/Investigation_Area/name` | |
 
 
 ---

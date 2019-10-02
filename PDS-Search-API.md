@@ -127,10 +127,23 @@ The following are the defined set of common query parameters for PDS, with descr
 | Query Parameter | XPath | Description |
 | --------------- | ----- | ----------- |
 | `identifier` | `//Identification_Area/logical_identifier`<br />`//Identification_Area/logical_identifier + //Identification_Area/version_id` | Searching by this parameter should match both the lid (logical_identifier) and lidvid (logical_identifier + version_id) |
+| `version_id` | `//Identification_Area/version_id` | |
+| `title` | `//Identification_Area/title` | |
+| `information_model_version` | `//Identification_Area/information_model_version` | |
+| `product_class` | `//Identification_Area/product_class` | |
+| `alternate_id` | `//Identification_Area/Alias_List/Alias/alternate_id` | |
+| `alternate_title` | `//Identification_Area/Alias_List/Alias/alternate_title` | |
+| `creator_list` | `//Identification_Area/Citation_Information/author_list`<br />//Identification_Area/Citation_Information/editor_list| |
+| `publication_year` | `//Identification_Area/Citation_Information/publication_year` | |
+| `keyword` | `//Identification_Area/Citation_Information/keyword` | | 
+| `description` | `//Identification_Area/Citation_Information/description` | |
+| `` | `` | |
 
 ### Dot Notation Query Parameters
 | Query Parameter | XPath | Description |
 | --------------- | ----- | ----------- |
+| `alias.comment` | `//Identification_Area/Alias_List/Alias/comment` | |
+| `modification_history.modification_detail` | `//Modification_History/Modification_Detail/modification_date`<br />`//Modification_History/Modification_Detail/version_id`<br />`//Modification_History/Modification_Detail/description | Grouping each Modification Detail together. |
 | `investigation_area.name` | `//Observation_Area/Investigation_Area/name` | |
 
 

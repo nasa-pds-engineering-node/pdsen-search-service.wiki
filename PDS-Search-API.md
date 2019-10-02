@@ -89,12 +89,13 @@ In the event that multiple attributes are to be grouped together for search, the
 ```
 
 #### Examples
+
 | XPath | Query Parameter | Comment |
 | ----- | --------------- | ------- |
-| `//Observation_Area/Observing_System/description` | `observing_system.description` | A parent_class.attribute combination suffices for the attribute.
+| `//Observation_Area/Observing_System/description` | `observing_system.description` | A parent_class.attribute combination suffices for the attribute. |
 | TBD GEOM use case | | Additional ancestors are needed for this Geometry attribute |
 | TBD GEOM comparable use case | | Additional ancestors are needed for this Geometry attribute |
-| TBD class grouping example | | Multiple attributes grouped together within one class
+| TBD class grouping example | | Multiple attributes grouped together within one class |
 
 ### Exceptions and Nuances
 
@@ -108,6 +109,7 @@ There are several cases where custom query parameters are preferred over the Dot
 
 *2. Internal / External References
 Because Internal and External References are inherited throughout discipline/mission dictionaries, the ancestor class should replace the parent. In addition, since `lid_reference` and `lidvid_reference` are both referring some identifier, we replace those both with `id_reference`, e.g.:
+
 | XPath | Query Parameter |
 | ----- | --------------- |
 | `//Observing_System_Component/Internal_Reference/lidvid_reference` | `observing_system_component.id_reference` |

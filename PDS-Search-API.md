@@ -101,13 +101,15 @@ In the event that multiple attributes are to be grouped together for search, the
 
 There are some exceptions to the query syntax guidelines:
 
-*1. Custom Query Parameters*
+**1. Custom Query Parameters**
+
 There are several cases where custom query parameters are preferred over the Dot Notation, but should only be avoided wherever possible in order to minimize confusion amongst developers attempting to use the API. These are also subject to approval by Search Integration Working Group (???). Some reasons for customer query parameters:
 * Combination of multiple attribute values into one
 * Support common search or PDS4 terminology (e.g. target_name, lidvid)
 * Custom search fields on non-PDS4 metadata (e.g. image tags, operations note, etc.)
 
-*2. Internal / External References
+**2. Internal / External References**
+
 Because Internal and External References are inherited throughout discipline/mission dictionaries, the ancestor class should replace the parent. In addition, since `lid_reference` and `lidvid_reference` are both referring some identifier, we replace those both with `id_reference`, e.g.:
 
 | XPath | Query Parameter |
@@ -119,7 +121,7 @@ Because Internal and External References are inherited throughout discipline/mis
 
 The following are the defined set of common query parameters for PDS, with descriptions of how various parameter values will be combined in the database.
 
-*Custom Query Parameters*
+**Custom Query Parameters**
 
 | XPath | Query Parameter | Description |
 | ----- | --------------- | ----------- |

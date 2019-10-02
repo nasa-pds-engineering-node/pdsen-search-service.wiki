@@ -117,6 +117,8 @@ Because Internal and External References are inherited throughout discipline/mis
 | `observing_system_component.id_reference` | `//Observing_System_Component/Internal_Reference/lidvid_reference` |
 | `observing_system_component.id_reference` | `//Observing_System_Component/Internal_Reference/lid_reference` |
 
+---
+
 ## PDS Common Query Parameters
 
 The following are the defined set of common query parameters for PDS, with descriptions of how various parameter values will be combined in the database.
@@ -124,13 +126,12 @@ The following are the defined set of common query parameters for PDS, with descr
 ### Custom Query Parameters
 | Query Parameter | XPath | Description |
 | --------------- | ----- | ----------- |
-| identifier | //Identification_Area/logical_identifier<br />//Identification_Area/logical_identifier + //Identification_Area/version_id | Searching by this parameter should match both the lid (logical_identifier) and lidvid (logical_identifier + version_id) |
+| `identifier` | `//Identification_Area/logical_identifier`<br />`//Identification_Area/logical_identifier + //Identification_Area/version_id` | Searching by this parameter should match both the lid (logical_identifier) and lidvid (logical_identifier + version_id) |
 
 ### Dot Notation Query Parameters
 | Query Parameter | XPath | Description |
 | --------------- | ----- | ----------- |
 | `investigation_area.name` | `//Observation_Area/Investigation_Area/name` | |
-
 
 
 ---

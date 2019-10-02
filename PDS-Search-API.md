@@ -6,9 +6,13 @@ PDS Search APIs SHOULD follow consistent design guidelines to make using them ea
 
 The eventual goal of this specification is for it to be defined using the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification).
 
+---
+
 # Table of Contents
 
 TBD
+
+---
 
 # Reference Documents
 
@@ -21,9 +25,13 @@ Several websites and documents were used as references for designing this API an
 6. [Google Custom Search REST API](https://developers.google.com/custom-search/v1/using_rest)
 7. More TBD
 
+---
+
 # Application of Guidelines
 
 TBD description of expectations of application of these guidelines into practice
+
+---
 
 # Making an HTTP Request
 
@@ -32,23 +40,98 @@ The basic implementation of the PDS Search APIs is more of a REST-like interface
 You can retrieve results for a particular search by sending an HTTP GET request to its URI. You pass in the details of the search request as query parameters. In an attempt to provide a consistent URI across discipline nodes, the following PDS Search API URI should be used where possible:
 
 ```
-https://{node.domain}/search/?{query.parameters}
+https://{node.domain}/search/v{pds.api.version}/?{query.parameters}
 ```
 
 Here is an example request to search for `mars` data at pds.nasa.gov:
 ```
-https://pds.nasa.gov/search/?q=mars
+GET https://pds.nasa.gov/search/v1/?q=mars
 ```
 
 Where possible, using this consistent URI is preferred, but in the event that is not possible, a table of HTTP Request endpoints will be maintained for the entire PDS. 
 
+---
+
 # Query Parameter Guidelines
 
+Due to the varying types of data available in the PDS, the applicability and use of certain query parameters will vary dramatically. However, the goals here are:
+1. To define a common syntax and best practice for defining query parameters
+2. To define a _common set of query parameters_ for top-level search criteria with the widest-ranging applicability across all PDS data
+3. To define a set of best practices and procedures for _extending the common set of query parameters_ with node-specific query parameters
+4. To provide a _managed central location_ for describing and documenting all query parameters across the PDS
+
+## Query Parameter Syntax
+
+The PDS4 Standard is the backbone of the future for the PDS, where careful consideration has been taken in the naming of all classes and attributes throughout the information model. Instead of creating our own names or using legacy PDS3 naming, we should leverage PDS4 as much as possible.
+
+### Dot Notation
+
+The syntax will use a combination of the PDS4 Information Model and [dot notation](http://reeborg.ca/docs/oop_py_en/oop.html) representations of an XML XPaths (with some [exceptions](#exceptions)).
+
+Query parameters will use a combination of an attribute with its parent class in _all lowercase_:
+
+```
+{parent_class}.{attribute}
+```
+
+In the event that the `{parent_class}.{attribute}` combination does sufficiently guarantee uniqueness when a class is inherited by multiple classes, additional ancestor classes should be prepended to the query parameter until sufficient uniqueness is attained:
+
+```
+{ancestor_class}.{ancestor_class}.{parent_class}.{attribute}
+```
+
+If the query parameter grows beyond 3 ancestor classes, a [custom query parameter](#TBD) should be considered.
+
+In the event that multiple attributes are to be grouped together for search, the parent class should be used as the query parameter:
+
+```
+{ancestor_class}.{parent_class}
+```
+
+#### Examples
+|| XPath || Query Parameter || Comment ||
+| `//Observation_Area/Observing_System/description` | `observing_system.description` | A parent_class.attribute combination suffices for the attribute.
+| TBD GEOM use case | | Additional ancestors are needed for this Geometry attribute |
+| TBD GEOM comparable use case | | Additional ancestors are needed for this Geometry attribute |
+| TBD class grouping example | | Multiple attributes grouped together within one class
+
+### Exceptions and Nuances
+
+There are some exceptions to the query syntax guidelines:
+
+*1. Custom Query Parameters*
+There are several cases where custom query parameters are preferred over the Dot Notation, but should only be avoided wherever possible in order to minimize confusion amongst developers attempting to use the API. These are also subject to approval by Search Integration Working Group (???). Some reasons for customer query parameters:
+* Combination of multiple attribute values into one
+* Support common search or PDS4 terminology (e.g. target_name, lidvid)
+* Custom search fields on non-PDS4 metadata (e.g. image tags, operations note, etc.)
+
+*2. Internal / External References
+Because Internal and External References are inherited throughout discipline/mission dictionaries, the ancestor class should replace the parent. In addition, since `lid_reference` and `lidvid_reference` are both referring some identifier, we replace those both with `id_reference`, e.g.:
+|| XPath || Query Parameter ||
+| `//Observing_System_Component/Internal_Reference/lidvid_reference` | `observing_system_component.id_reference` |
+| `//Observing_System_Component/Internal_Reference/lid_reference` | `observing_system_component.id_reference` |
+
+## PDS Common Query Parameters
+
+The following are the defined set of common query parameters for PDS, with descriptions of how various parameter values will be combined in the database.
+
+|| Custom Query Parameters ||
+|| XPath || Query Parameter || Description ||
+| `//Observation_Area/Investigation_Area/name` | `investigation_area.name` | |
+
+
+
+---
 
 # Advanced PDS Search REST API
 
 TBD a more RESTful approach to searching the registry
 
+---
+
 # Acknowledgements
 
+## Working Group
+
+## References
 Portions of these guidelines were adapted from [Microsoft API Guidelines](https://github.com/Microsoft/api-guidelines/blob/master/Guidelines.md) licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)

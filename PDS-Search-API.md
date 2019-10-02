@@ -104,10 +104,10 @@ There are some exceptions to the query syntax guidelines:
 **1. Custom Query Parameters**
 
 There are several cases where custom query parameters are preferred over the Dot Notation, but should only be avoided wherever possible in order to minimize confusion amongst developers attempting to use the API. These are also subject to approval by Search Integration Working Group (???). Some reasons for customer query parameters:
-* Support common search or PDS4 terminology (e.g. target_name, lidvid) (??? SHOULD WE ALLOW THIS ???)
 * Combination of multiple attribute values into one
 * Special cases where XQuery needs to be used for finding specific values (e.g. instrument/spacecraft described in Observing_System_Component class)
 * Custom search fields on non-PDS4 metadata (e.g. image tags, operations note, etc.)
+* **Support common search or PDS4 terminology (e.g. target_name, lidvid) (??? SHOULD WE ALLOW THIS ???)**
 
 **2. Internal / External References**
 

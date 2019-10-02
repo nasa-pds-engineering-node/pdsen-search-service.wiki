@@ -90,9 +90,9 @@ In the event that multiple attributes are to be grouped together for search, the
 
 #### Examples
 
-| XPath | Query Parameter | Comment |
-| ----- | --------------- | ------- |
-| `//Observation_Area/Observing_System/description` | `observing_system.description` | A parent_class.attribute combination suffices for the attribute. |
+| Query Parameter | XPath | Comment |
+| --------------- | ----- | ------- |
+| `observing_system.description` | `//Observation_Area/Observing_System/description` | A parent_class.attribute combination suffices for the attribute. |
 | TBD GEOM use case | | Additional ancestors are needed for this Geometry attribute |
 | TBD GEOM comparable use case | | Additional ancestors are needed for this Geometry attribute |
 | TBD class grouping example | | Multiple attributes grouped together within one class |
@@ -112,24 +112,24 @@ There are several cases where custom query parameters are preferred over the Dot
 
 Because Internal and External References are inherited throughout discipline/mission dictionaries, the ancestor class should replace the parent. In addition, since `lid_reference` and `lidvid_reference` are both referring some identifier, we replace those both with `id_reference`, e.g.:
 
-| XPath | Query Parameter |
-| ----- | --------------- |
-| `//Observing_System_Component/Internal_Reference/lidvid_reference` | `observing_system_component.id_reference` |
-| `//Observing_System_Component/Internal_Reference/lid_reference` | `observing_system_component.id_reference` |
+| Query Parameter | XPath |
+| --------------- | ----- |
+| `observing_system_component.id_reference` | `//Observing_System_Component/Internal_Reference/lidvid_reference` |
+| `observing_system_component.id_reference` | `//Observing_System_Component/Internal_Reference/lid_reference` |
 
 ## PDS Common Query Parameters
 
 The following are the defined set of common query parameters for PDS, with descriptions of how various parameter values will be combined in the database.
 
 ### Custom Query Parameters
-| XPath | Query Parameter | Description |
-| ----- | --------------- | ----------- |
-| //Identification_Area/logical_identifier<br />test | identifier | |
+| Query Parameter | XPath | Description |
+| --------------- | ----- | ----------- |
+| identifier | //Identification_Area/logical_identifier<br />//Identification_Area/logical_identifier + //Identification_Area/version_id | Searching by this parameter should match both the lid (logical_identifier) and lidvid (logical_identifier + version_id) |
 
 ### Dot Notation Query Parameters
-| XPath | Query Parameter | Description |
-| ----- | --------------- | ----------- |
-| `//Observation_Area/Investigation_Area/name` | `investigation_area.name` | |
+| Query Parameter | XPath | Description |
+| --------------- | ----- | ----------- |
+| `investigation_area.name` | `//Observation_Area/Investigation_Area/name` | |
 
 
 

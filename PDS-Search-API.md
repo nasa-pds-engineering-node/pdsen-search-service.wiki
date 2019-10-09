@@ -1,6 +1,6 @@
 # Abstract
 
-The purpose of developing PDS Search API definition and set of guidelines is to encourage application developers to have resources accessible to them via a RESTful HTTP interface based upon a consistent set of syntax and best practices. To allow for smooth, seamless integration of PDS search applications, as well as provide the simplest possible experience for developers and scientist attempting to access these applications.
+The purpose of developing PDS Search API definition and set of guidelines is to encourage application developers to have resources accessible to them via a RESTful HTTP interface based upon a consistent set of syntax and best practices. To allow for smooth, seamless integration of PDS and IPDA search applications, as well as provide the simplest possible experience for developers and scientist attempting to access these applications.
 
 PDS Search APIs SHOULD follow consistent design guidelines to make using them easy and intuitive.
 

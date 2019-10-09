@@ -23,7 +23,7 @@ Several websites and documents were used as references for designing this API an
 4. [Microsoft API Design Best Practices](https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design)
 5. [NASA Earth Data APIs](https://earthdata.nasa.gov/collaborate/open-data-services-and-software/api)
 6. [Google Custom Search REST API](https://developers.google.com/custom-search/v1/using_rest)
-7. More TBD
+7. [EPN-TAP](https://arxiv.org/pdf/1407.5738.pdf)
 
 ---
 

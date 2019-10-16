@@ -41,7 +41,8 @@ Several websites and documents were used as references for designing this API an
 5. [NASA Earth Data APIs](https://earthdata.nasa.gov/collaborate/open-data-services-and-software/api)
 6. [Google Custom Search REST API](https://developers.google.com/custom-search/v1/using_rest)
 7. [EPN-TAP](https://arxiv.org/pdf/1407.5738.pdf)
-8. [Earth Data Common Metadata Repository (CMR)](https://earthdata.nasa.gov/collaborate/open-data-services-and-software/api/cmr-api)
+8. [Earth Data Common Metadata Repository (CMR)](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html)
+9. [Swagger for Developing API Spec](https://swagger.io/)
 
 ---
 

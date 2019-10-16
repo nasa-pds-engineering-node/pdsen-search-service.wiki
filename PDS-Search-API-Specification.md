@@ -10,7 +10,33 @@ The eventual goal of this specification is for it to be defined using the [OpenA
 
 # Table of Contents
 
-TBD
+* [Abstract](#Abstract)
+* Table of Contents
+* Reference Documents
+* Application of Guidelines
+* HTTP Request Details
+ * URI Specification
+ * PDS Search URI
+* Query Parameter Guidelines
+ * Query Parameter Syntax Specification
+  * Dot Notation
+   * Examples
+  * Exceptions and Nuances
+ * Reserved Query Parameters
+ * PDS Common Query Parameters
+  * PDS Common - Custom Query Parameters
+  * PDS Common - Dot Notation Query Parameters
+ * Geometry Query Parameters
+  * Geometry - Custom Query Parameters
+  * Geometry - Dot Notation Query Parameters
+ * Imaging Query Parameters
+  * Imaging - Custom Query Parameters
+  * Imaging - Dot Notation Query Parameters
+* Response Formats
+* Advanced PDS Search REST API
+* Acknowledgements
+ * Working Group
+ * References
 
 ---
 

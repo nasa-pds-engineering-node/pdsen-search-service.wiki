@@ -11,32 +11,23 @@ The eventual goal of this specification is for it to be defined using the [OpenA
 # Table of Contents
 
 * [Abstract](#Abstract)
-* Table of Contents
-* Reference Documents
-* Application of Guidelines
-* HTTP Request Details
- * URI Specification
- * PDS Search URI
-* Query Parameter Guidelines
- * Query Parameter Syntax Specification
-  * Dot Notation
-   * Examples
-  * Exceptions and Nuances
- * Reserved Query Parameters
- * PDS Common Query Parameters
-  * PDS Common - Custom Query Parameters
-  * PDS Common - Dot Notation Query Parameters
- * Geometry Query Parameters
-  * Geometry - Custom Query Parameters
-  * Geometry - Dot Notation Query Parameters
- * Imaging Query Parameters
-  * Imaging - Custom Query Parameters
-  * Imaging - Dot Notation Query Parameters
-* Response Formats
-* Advanced PDS Search REST API
-* Acknowledgements
- * Working Group
- * References
+* [Reference Documents](#Reference-Documents)
+* [Application of Guidelines](#Application-of-Guidelines)
+* [HTTP Request Details](#HTTP-Request-Details)
+ * [URI Specification](#URI Specification)
+ * [PDS Search URI](#PDS Search URI)
+* [Query Parameter Guidelines](#Query Parameter Guidelines)
+ * [Query Parameter Syntax Specification](#Query Parameter Syntax Specification)
+  * [Dot Notation](#Dot Notation)
+   * [Examples](#Examples)
+  * [Exceptions and Nuances](#Exceptions-and-Nuances)
+ * [Reserved Query Parameters](#Reserved-Query-Parameters)
+ * [PDS Common Query Parameters](#PDS-Common-Query-Parameters)
+ * [Geometry Query Parameters](#Geometry-Query-Parameters)
+ * [Imaging Query Parameters](#Imaging-Query-Parameters)
+* [Response Formats](#Response-Formats)
+* [Advanced REST Web Services](#Advanced-REST-Web-Services)
+* [Acknowledgements](#Acknowledgements)
 
 ---
 
@@ -236,7 +227,7 @@ TODO
 
 ---
 
-# Advanced PDS Search REST API
+# Advanced REST Web Services
 
 TBD a more RESTful approach to searching the registry
 

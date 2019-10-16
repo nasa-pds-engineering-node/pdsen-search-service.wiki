@@ -14,7 +14,7 @@ The eventual goal of this specification is for it to be defined using the [OpenA
 * [Reference Documents](#Reference-Documents)
 * [Application of Guidelines](#Application-of-Guidelines)
 * [HTTP Request Details](#HTTP-Request-Details)
- * [URI Specification](#URI-Specification)
+** [URI Specification](#URI-Specification)
  * [PDS Search URI](#PDS-Search-URI)
 * [Query Parameter Guidelines](#Query-Parameter-Guidelines)
  * [Query Parameter Syntax Specification](#Query-Parameter-Syntax-Specification)

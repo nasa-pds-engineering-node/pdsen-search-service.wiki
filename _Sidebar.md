@@ -1,7 +1,0 @@
-* [Query Parameter Syntax Specification](#Query-Parameter-Syntax-Specification)
-* [Reserved Query Parameters](#Reserved-Query-Parameters)
-* [PDS Common Query Parameters](#PDS-Common-Query-Parameters)
-* [Geometry Query Parameters](#Geometry-Query-Parameters)
-* [Imaging Query Parameters](#Imaging-Query-Parameters)
-* [Response Formats](#Response-Formats)
-* [Advanced REST Web Services](#Advanced-REST-Web-Services)
